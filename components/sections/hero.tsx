@@ -10,7 +10,7 @@ const actions = [
 export default function Hero() {
   return (
     <section id="tentang" className="bg-[#040303] text-white">
-      <div className="flex w-full items-center px-6 pb-14 pt-12 md:h-[660px] md:px-[90px] md:py-0">
+      <div className="flex w-full items-center px-6 pb-14 pt-12 md:h-[clamp(660px,46vw,900px)] md:px-[90px] md:py-0">
         <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_clamp(340px,34%,540px)] md:gap-10">
           <div className="md:translate-y-[10px]">
             <h1 className="font-serif text-5xl font-semibold leading-[1.02] text-white md:text-[clamp(64px,4.45vw,96px)]">

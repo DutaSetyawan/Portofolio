@@ -10,7 +10,7 @@ export default function Projects() {
       <div className="w-full px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-base font-semibold leading-[1.3] text-primary md:text-[20px]">
+            <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
               03 / Project
             </p>
             <h2 className="mt-[10px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(32px,2.22vw,44px)]">

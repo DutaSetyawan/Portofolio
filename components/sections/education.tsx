@@ -4,7 +4,7 @@ export default function Education() {
       id="pendidikan"
       className="border-b border-outline-variant bg-surface-low"
     >
-      <div className="w-full px-6 pb-16 pt-14 md:px-[90px] md:pb-[132px] md:pt-[14px]">
+      <div className="w-full px-6 pb-16 pt-14 md:px-[90px] md:pb-[102px] md:pt-[14px]">
         <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           01 / Education
         </p>
@@ -12,7 +12,7 @@ export default function Education() {
           PENDIDIKAN
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[10px] md:grid-cols-[minmax(0,536fr)_1px_minmax(0,472fr)] md:items-stretch md:gap-x-[clamp(48px,7vw,100px)] md:pr-[4vw]">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[40px] md:grid-cols-[minmax(0,536fr)_1px_minmax(0,472fr)] md:items-stretch md:gap-x-[clamp(48px,7vw,100px)] md:pr-[4vw]">
           <div>
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-serif text-xl font-semibold text-on-surface md:text-[24px]">

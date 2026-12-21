@@ -40,7 +40,7 @@ export default function Tools() {
   return (
     <section id="tools" className="bg-surface-low">
       <div className="w-full px-6 py-12 md:px-[90px] md:pb-[38px] md:pt-[36px]">
-        <p className="text-base font-semibold uppercase leading-[1.3] tracking-[0.02em] text-primary md:text-[20px]">
+        <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           02 / Tools
         </p>
         <h2 className="mt-[13px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(38px,2.64vw,52px)]">
