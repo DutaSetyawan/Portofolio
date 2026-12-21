@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Stage (dark) */
+  --color-stage: #0d0b0d;
+  --color-on-stage: #faf8f5;
+  --color-stage-container: #181417;
+  --color-on-stage-variant: #b5aaaa;
+  --color-stage-outline: #2e272b;
+
+  /* Gallery (light) */
+  --color-surface: #ffffff;
+  --color-surface-low: #faf8f5;
+  --color-surface-container: #f4f0ec;
+  --color-surface-high: #eae3dd;
+  --color-on-surface: #181415;
+  --color-on-surface-variant: #574e4e;
+  --color-outline: #8a7e7e;
+  --color-outline-variant: #ddd4d0;
+
+  /* Oxblood accent + status */
+  --color-primary: #6b0217;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #8b1e2b;
+  --color-on-primary-container: #ffedec;
+  --color-secondary: #524343;
+  --color-success: #1b5e3f;
+
+  /* Typography */
+  --font-serif: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-sans: var(--font-raleway), "Raleway", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-primary-container);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
