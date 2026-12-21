@@ -10,11 +10,11 @@ const navigation = [
 
 export default function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-4 md:px-6">
-      <div className="relative mx-auto w-full overflow-hidden rounded-2xl border border-[#2e272b] bg-[#111111]/95 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+    <header className="fixed inset-x-0 top-3 z-50 px-4 md:top-4 md:px-[90px]">
+      <div className="relative mx-auto w-full max-w-[1260px] overflow-hidden rounded-2xl border border-[#2e272b] bg-[#111111]/95 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
         <Starfield count={18} seed={3} className="opacity-80" />
 
-        <div className="relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:h-[84px] md:flex-nowrap md:px-[32px] md:py-0">
+        <div className="relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 md:h-[76px] md:flex-nowrap md:px-[28px] md:py-0">
           <a
             href="#tentang"
             className="flex items-center gap-2 text-white transition-colors duration-150 hover:text-white sm:gap-2.5"

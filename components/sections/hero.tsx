@@ -23,7 +23,7 @@ export default function Hero() {
               Duta Setyawan
             </h1>
 
-            <p className="mt-6 max-w-[620px] text-base font-semibold leading-[1.3] text-[#8b8b8b] md:mt-[52px] md:text-[24px] md:leading-[26px]">
+            <p className="mt-6 max-w-[720px] text-base font-semibold leading-[1.35] text-[#8b8b8b] md:mt-[48px] md:text-[28px] md:leading-[35px]">
               Computer Science student at FMIPA UNJ. Focused on UI/UX design and
               front-end development, with room to handle other software tasks as
               needed.
