@@ -5,31 +5,31 @@
   --color-stage: #0d0b0d;
   --color-on-stage: #faf8f5;
   --color-stage-container: #181417;
-  --color-on-stage-variant: #b5aaaa;
-  --color-stage-outline: #2e272b;
+  --color-on-stage-variant: #beb0b6;
+  --color-stage-outline: #3a3137;
 
   /* Gallery (light) */
   --color-surface: #ffffff;
   --color-surface-low: #faf8f5;
   --color-surface-container: #f4f0ec;
   --color-surface-high: #eae3dd;
-  --color-on-surface: #181415;
-  --color-on-surface-variant: #574e4e;
+  --color-on-surface: #111111;
+  --color-on-surface-variant: #524343;
   --color-outline: #8a7e7e;
-  --color-outline-variant: #ddd4d0;
+  --color-outline-variant: #ded4cc;
 
   /* Oxblood accent + status */
   --color-primary: #6b0217;
   --color-on-primary: #ffffff;
-  --color-primary-container: #8b1e2b;
-  --color-on-primary-container: #ffedec;
+  --color-primary-container: #6b0217;
+  --color-on-primary-container: #ffffff;
   --color-secondary: #524343;
-  --color-success: #1b5e3f;
+  --color-success: #00ff26;
 
   /* Typography */
   --font-serif: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   --font-sans: var(--font-raleway), "Raleway", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
 }
 
 html {
@@ -43,7 +43,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-primary-container);
+  background: var(--color-primary);
   color: #ffffff;
 }
 

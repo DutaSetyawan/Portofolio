@@ -15,7 +15,7 @@ export default function TechIcon({ name }: { name: TechName }) {
     <svg
       aria-hidden
       viewBox="0 0 16 16"
-      className="size-3.5 shrink-0"
+      className="size-[22px] shrink-0"
       fill="none"
     >
       {name === "react" && (

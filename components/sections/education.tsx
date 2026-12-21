@@ -1,25 +1,28 @@
 export default function Education() {
   return (
-    <section id="pendidikan" className="bg-surface-low">
-      <div className="mx-auto w-full max-w-[1400px] px-6 py-16 md:px-12 md:py-28">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary-container">
+    <section
+      id="pendidikan"
+      className="border-b border-[#b9b9b9] bg-surface-low"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:py-[60px]">
+        <p className="text-base font-light text-primary md:text-[20px]">
           01 / Education
         </p>
-        <h2 className="mt-2 font-serif text-2xl font-medium uppercase tracking-tight text-on-surface md:text-[40px] md:leading-[46px]">
-          Pendidikan
+        <h2 className="mt-1 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+          PENDIDIKAN
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 md:mt-12 md:grid-cols-2 md:gap-0">
-          <div className="md:pr-10">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-serif text-xl font-semibold text-on-surface md:text-2xl">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[50px] md:grid-cols-[minmax(0,536px)_1px_minmax(0,472px)] md:items-stretch md:justify-between md:gap-0">
+          <div>
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="font-serif text-xl font-semibold text-on-surface md:text-[24px]">
                 UNJ
               </h3>
-              <span className="font-mono text-[11px] tracking-[0.12em] text-on-surface-variant tabular-nums">
-                2024 – Sekarang
+              <span className="text-sm font-light text-on-surface-variant md:text-[20px]">
+                2024 - Sekarang
               </span>
             </div>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-on-surface-variant md:text-[15px]">
+            <p className="mt-5 text-base font-light leading-[1.45] text-on-surface-variant md:text-[20px]">
               Studying Computer Science at the Faculty of Mathematics and
               Natural Sciences, Universitas Negeri Jakarta. Currently in my
               fifth semester, building small functional apps like a personal
@@ -27,20 +30,23 @@ export default function Education() {
             </p>
           </div>
 
-          <div className="md:border-l md:border-outline-variant md:pl-10">
-            <h3 className="font-serif text-base font-semibold uppercase tracking-[0.02em] text-on-surface md:text-lg">
-              Ringkasan Akademik
+          <div aria-hidden className="hidden bg-[#111111]/70 md:block" />
+
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-on-surface md:text-[24px]">
+              RINGKASAN AKADEMIK
             </h3>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-on-surface-variant md:text-[15px]">
+            <p className="mt-4 text-base font-light leading-[1.45] text-on-surface-variant md:mt-5 md:text-[20px]">
               I am currently in my third year of Computer Science at Universitas
               Negeri Jakarta, expecting to graduate in 2028. My coursework
               started with calculus, discrete mathematics, and core programming
               before moving into web development, software engineering, computer
-              networks, and IT security. My technical background began in
-              vocational high school, where I majored in Electrical Engineering.
-              Moving into university shifted my focus from electrical and
-              hardware fundamentals toward software development and interface
-              design.
+              networks, and IT security.
+              <br />
+              My technical background began in vocational high school, where I
+              majored in Electrical Engineering. Moving into university shifted
+              my focus from electrical and hardware fundamentals toward software
+              development and interface design.
             </p>
           </div>
         </div>

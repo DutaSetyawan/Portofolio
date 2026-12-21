@@ -2,8 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 
+const labelClass =
+  "mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#beb0b6] md:text-[14px]";
+
 const fieldClass =
-  "h-11 w-full rounded-[2px] border border-stage-outline bg-stage px-3.5 text-sm text-on-stage placeholder:text-on-stage-variant/55 transition-colors duration-150 focus:border-white/50 focus:outline-none";
+  "w-full rounded-none border border-stage-outline bg-stage px-4 text-[17px] font-semibold text-white placeholder:font-semibold placeholder:text-[#9c8f97] transition-colors duration-150 focus:border-white/50 focus:outline-none";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -28,12 +31,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <form
+      onSubmit={handleSubmit}
+      className="grid grid-cols-1 gap-x-[22px] gap-y-[26px] sm:grid-cols-2"
+    >
       <div>
-        <label
-          htmlFor="name"
-          className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-on-stage-variant"
-        >
+        <label htmlFor="name" className={labelClass}>
           Name
         </label>
         <input
@@ -43,15 +46,12 @@ export default function ContactForm() {
           required
           autoComplete="name"
           placeholder="Your name"
-          className={fieldClass}
+          className={`${fieldClass} h-12`}
         />
       </div>
 
       <div>
-        <label
-          htmlFor="email"
-          className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-on-stage-variant"
-        >
+        <label htmlFor="email" className={labelClass}>
           Email
         </label>
         <input
@@ -61,15 +61,12 @@ export default function ContactForm() {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className={fieldClass}
+          className={`${fieldClass} h-12`}
         />
       </div>
 
       <div className="sm:col-span-2">
-        <label
-          htmlFor="brief"
-          className="mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-on-stage-variant"
-        >
+        <label htmlFor="brief" className={labelClass}>
           Role or Project Brief
         </label>
         <textarea
@@ -78,19 +75,19 @@ export default function ContactForm() {
           required
           rows={4}
           placeholder="Tell me about the role or project..."
-          className="w-full resize-y rounded-[2px] border border-stage-outline bg-stage px-3.5 py-3 text-sm text-on-stage placeholder:text-on-stage-variant/55 transition-colors duration-150 focus:border-white/50 focus:outline-none"
+          className={`${fieldClass} min-h-[104px] resize-y py-3`}
         />
       </div>
 
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button
           type="submit"
-          className="inline-flex h-10 items-center justify-center rounded-[2px] bg-primary-container px-5 text-[11px] font-semibold uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-stage"
+          className="inline-flex items-center justify-center rounded-[3px] bg-primary px-[26px] py-[15px] text-[15px] font-semibold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[#540113] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Send Message
         </button>
         {sent && (
-          <p role="status" className="text-xs text-on-stage-variant">
+          <p role="status" className="text-xs text-[#beb0b6]">
             Email client terbuka. Kalau tidak terbuka, kirim langsung ke
             dutasetyawan1203@gmail.com.
           </p>
