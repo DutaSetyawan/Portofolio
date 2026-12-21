@@ -39,11 +39,11 @@ const stacks: {
 export default function Tools() {
   return (
     <section id="tools" className="bg-surface-low">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-[90px] md:pb-[38px] md:pt-[36px]">
+      <div className="w-full px-6 py-12 md:px-[90px] md:pb-[38px] md:pt-[36px]">
         <p className="text-base font-semibold uppercase leading-[1.3] tracking-[0.02em] text-primary md:text-[20px]">
           02 / Tools
         </p>
-        <h2 className="mt-[13px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[38px]">
+        <h2 className="mt-[13px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(38px,2.64vw,52px)]">
           Stack teknologi
         </h2>
 

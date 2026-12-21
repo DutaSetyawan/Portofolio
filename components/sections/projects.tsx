@@ -7,13 +7,13 @@ const tagClass =
 export default function Projects() {
   return (
     <section id="proyek" className="bg-surface">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
+      <div className="w-full px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-base font-semibold leading-[1.3] text-primary md:text-[20px]">
               03 / Project
             </p>
-            <h2 className="mt-[10px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+            <h2 className="mt-[10px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(32px,2.22vw,44px)]">
               Proyek
             </h2>
           </div>
@@ -27,7 +27,7 @@ export default function Projects() {
 
         <div className="mt-8 flex flex-col gap-10 md:mt-[46px] md:gap-[82px]">
           {/* Proyek 1: Portofolio pribadi */}
-          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,550px)_minmax(0,654px)] md:justify-between md:gap-10">
+          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,550fr)_minmax(0,654fr)] md:gap-x-[56px]">
             <div>
               <p className="text-[13px] font-semibold uppercase tracking-[0.02em] text-primary md:text-[15px]">
                 Konsep Desain Web
@@ -48,11 +48,11 @@ export default function Projects() {
               </ul>
             </div>
 
-            <div className="flex min-h-[280px] flex-col justify-between bg-primary p-6 text-white md:h-[340px] md:p-[36px]">
+            <div className="flex min-h-[280px] flex-col justify-between bg-primary p-6 text-white md:aspect-[654/340] md:min-h-0 md:h-auto md:p-[36px]">
               <p className="text-[13px] font-semibold uppercase tracking-[0.04em] md:text-[15px]">
                 01 / Studi Konsep
               </p>
-              <p className="max-w-[558px] font-serif text-4xl font-semibold leading-[1.02] md:text-[65px]">
+              <p className="max-w-[558px] font-serif text-4xl font-semibold leading-[1.02] md:text-[clamp(65px,4.5vw,88px)]">
                 Portofolio
                 <br />
                 pribadi
@@ -64,13 +64,13 @@ export default function Projects() {
           </article>
 
           {/* Proyek 2: Cashflow */}
-          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,654px)_minmax(0,550px)] md:justify-between md:gap-10">
-            <div className="flex min-h-[280px] flex-col items-center justify-between gap-6 bg-[#dfeee6] px-6 py-6 sm:flex-row md:h-[340px] md:px-[28px] md:py-[20px]">
+          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,654fr)_minmax(0,550fr)] md:gap-x-[56px]">
+            <div className="flex min-h-[280px] flex-col items-center justify-between gap-6 bg-[#dfeee6] px-6 py-6 sm:flex-row md:aspect-[654/340] md:min-h-0 md:h-auto md:px-[28px] md:py-[20px]">
               <div className="w-full max-w-[248px]">
                 <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#124936]">
                   Cashflow / Mobile
                 </p>
-                <p className="mt-3 font-serif text-3xl font-semibold leading-[1.05] text-[#0f3b2e] md:text-[44px]">
+                <p className="mt-3 font-serif text-3xl font-semibold leading-[1.05] text-[#0f3b2e] md:text-[clamp(44px,3.05vw,58px)]">
                   Arus kas
                   <br />
                   dalam satu

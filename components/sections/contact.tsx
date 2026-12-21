@@ -3,13 +3,13 @@ import ContactForm from "@/components/contact-form";
 export default function Contact() {
   return (
     <section id="kontak" className="bg-stage text-white">
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-8 pt-16 md:px-[90px] md:pb-0 md:pt-[86px]">
-        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,578px)_minmax(0,626px)] md:justify-between md:gap-10">
+      <div className="w-full px-6 pb-8 pt-16 md:px-[90px] md:pb-0 md:pt-[86px]">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,578fr)_minmax(0,626fr)] md:gap-x-[56px]">
           <div>
             <p className="text-sm font-semibold uppercase leading-[1.3] tracking-[0.11em] text-[#beb0b6] md:text-[15px]">
               04 / Contact
             </p>
-            <h2 className="mt-5 font-serif text-5xl font-semibold leading-[1.05] text-white md:text-[82px] md:leading-[86px]">
+            <h2 className="mt-5 font-serif text-5xl font-semibold leading-[1.05] text-white md:text-[clamp(82px,5.7vw,110px)]">
               Get in
               <br />
               touch

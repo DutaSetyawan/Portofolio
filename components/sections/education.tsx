@@ -4,15 +4,15 @@ export default function Education() {
       id="pendidikan"
       className="border-b border-outline-variant bg-surface-low"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-14 md:px-[90px] md:pb-[132px] md:pt-[14px]">
+      <div className="w-full px-6 pb-16 pt-14 md:px-[90px] md:pb-[132px] md:pt-[14px]">
         <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           01 / Education
         </p>
-        <h2 className="mt-[6px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+        <h2 className="mt-[6px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(32px,2.22vw,44px)]">
           PENDIDIKAN
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[10px] md:grid-cols-[536px_1px_472px] md:items-stretch md:gap-x-[100px]">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[10px] md:grid-cols-[minmax(0,536fr)_1px_minmax(0,472fr)] md:items-stretch md:gap-x-[clamp(48px,7vw,100px)] md:pr-[4vw]">
           <div>
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-serif text-xl font-semibold text-on-surface md:text-[24px]">
