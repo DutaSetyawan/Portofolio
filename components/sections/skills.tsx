@@ -24,7 +24,7 @@ const skills = [
 export default function Skills() {
   return (
     <section id="keahlian" className="bg-surface">
-      <div className="w-full px-6 py-14 md:py-0 md:pb-[64px] md:pl-[81px] md:pr-[145px] md:pt-[95px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:py-0 md:px-[90px] md:pb-[64px] md:pt-[95px]">
         <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           02 / Skills
         </p>

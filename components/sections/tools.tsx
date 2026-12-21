@@ -39,7 +39,7 @@ const stacks: {
 export default function Tools() {
   return (
     <section id="tools" className="bg-surface-low">
-      <div className="w-full px-6 py-12 md:px-[90px] md:pb-[38px] md:pt-[36px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-[90px] md:pb-[38px] md:pt-[36px]">
         <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           02 / Tools
         </p>

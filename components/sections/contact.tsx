@@ -6,7 +6,7 @@ export default function Contact() {
     <section id="kontak" className="relative overflow-hidden bg-stage text-white">
       <Starfield count={36} seed={23} />
 
-      <div className="relative z-10 w-full px-6 pb-8 pt-16 md:px-[90px] md:pb-0 md:pt-[86px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-8 pt-16 md:px-[90px] md:pb-0 md:pt-[86px]">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,578fr)_minmax(0,626fr)] md:gap-x-[56px]">
           <div>
             <p className="text-base font-light leading-[1.3] text-[#beb0b6] md:text-[20px]">

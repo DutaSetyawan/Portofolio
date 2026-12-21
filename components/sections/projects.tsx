@@ -7,7 +7,7 @@ const tagClass =
 export default function Projects() {
   return (
     <section id="proyek" className="bg-surface">
-      <div className="w-full px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
