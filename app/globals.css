@@ -47,6 +47,41 @@ body {
   color: #ffffff;
 }
 
+.star {
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.15);
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: var(--star-max, 0.85);
+    transform: scale(1.15);
+  }
+}
+
+.moon-glow {
+  animation: moon-glow 4.5s ease-in-out infinite;
+}
+
+@keyframes moon-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(255, 236, 179, 0.65))
+      drop-shadow(0 0 10px rgba(255, 214, 120, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(255, 236, 179, 0.95))
+      drop-shadow(0 0 18px rgba(255, 214, 120, 0.55));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

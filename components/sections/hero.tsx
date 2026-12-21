@@ -1,5 +1,6 @@
 import Image from "next/image";
 import portrait from "@/public/portrait.jpg";
+import Starfield from "@/components/starfield";
 
 const actions = [
   { label: "Lihat proyek", href: "#proyek", primary: true },
@@ -9,8 +10,13 @@ const actions = [
 
 export default function Hero() {
   return (
-    <section id="tentang" className="bg-[#040303] text-white">
-      <div className="flex w-full items-center px-6 pb-14 pt-12 md:h-[clamp(660px,46vw,900px)] md:px-[90px] md:py-0">
+    <section
+      id="tentang"
+      className="relative overflow-hidden bg-[#040303] text-white"
+    >
+      <Starfield count={70} seed={11} />
+
+      <div className="relative z-10 flex min-h-[calc(100svh-96px)] w-full items-center px-6 pb-14 pt-12 md:min-h-[calc(100vh-116px)] md:px-[90px] md:py-0">
         <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1fr)_clamp(340px,34%,540px)] md:gap-10">
           <div className="md:translate-y-[10px]">
             <h1 className="font-serif text-5xl font-semibold leading-[1.02] text-white md:text-[clamp(64px,4.45vw,96px)]">
@@ -66,7 +72,7 @@ export default function Hero() {
 
       <div
         aria-hidden
-        className="h-[90px] w-full bg-[linear-gradient(180deg,#000000_0%,#787878_25%,#b7b7b7_38%,#dfdbd4_50%,#faf8f5_100%)] md:h-[126px]"
+        className="relative z-10 h-[90px] w-full bg-[linear-gradient(180deg,#000000_0%,#787878_25%,#b7b7b7_38%,#dfdbd4_50%,#faf8f5_100%)] md:h-[126px]"
       />
     </section>
   );
