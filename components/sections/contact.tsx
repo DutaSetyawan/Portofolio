@@ -3,13 +3,13 @@ import ContactForm from "@/components/contact-form";
 export default function Contact() {
   return (
     <section id="kontak" className="bg-stage text-white">
-      <div className="mx-auto w-full max-w-[1440px] px-6 pb-8 pt-16 md:px-[90px] md:pb-[45px] md:pt-[92px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 pb-8 pt-16 md:px-[90px] md:pb-0 md:pt-[86px]">
         <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,578px)_minmax(0,626px)] md:justify-between md:gap-10">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.11em] text-[#beb0b6] md:text-[15px]">
+            <p className="text-sm font-semibold uppercase leading-[1.3] tracking-[0.11em] text-[#beb0b6] md:text-[15px]">
               04 / Contact
             </p>
-            <h2 className="mt-5 font-serif text-5xl font-semibold leading-[1.05] text-white md:text-[82px]">
+            <h2 className="mt-5 font-serif text-5xl font-semibold leading-[1.05] text-white md:text-[82px] md:leading-[86px]">
               Get in
               <br />
               touch
@@ -18,7 +18,7 @@ export default function Contact() {
               Terbuka untuk peluang freelance dan magang.
             </p>
 
-            <div className="mt-7">
+            <div className="mt-5 md:mt-[22px]">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#beb0b6] md:text-[14px]">
                 Direct Email
               </p>
@@ -31,12 +31,12 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="border border-stage-outline bg-stage-container p-5 md:px-[36px] md:py-[34px]">
+          <div className="border border-stage-outline bg-stage-container p-5 md:px-[36px] md:pb-[68px] md:pt-[34px]">
             <ContactForm />
           </div>
         </div>
 
-        <footer className="mt-10 flex flex-col justify-between gap-3 border-t border-stage-outline pt-5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#beb0b6] sm:flex-row md:mt-[38px] md:text-[13px]">
+        <footer className="mt-10 flex flex-col justify-between gap-3 border-t border-stage-outline pb-2 pt-5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#beb0b6] sm:flex-row md:mt-0 md:pb-[60px] md:pt-[44px] md:text-[13px]">
           <p>© 2025 Duta Setyawan — Ilmu Komputer UNJ. All rights reserved.</p>
           <div className="flex gap-[30px]">
             <a

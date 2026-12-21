@@ -7,25 +7,25 @@ const tagClass =
 export default function Projects() {
   return (
     <section id="proyek" className="bg-surface">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:py-[78px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-base font-semibold text-primary md:text-[20px]">
+            <p className="text-base font-semibold leading-[1.3] text-primary md:text-[20px]">
               03 / Project
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+            <h2 className="mt-[10px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
               Proyek
             </h2>
           </div>
           <a
             href="#proyek"
-            className="inline-flex shrink-0 items-center justify-center rounded-[6px] bg-primary px-5 py-[13px] text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#540113] md:text-[16px]"
+            className="inline-flex shrink-0 items-center justify-center rounded-[6px] bg-primary px-5 py-[10px] text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#540113] md:text-[16px]"
           >
             Lihat semua proyek
           </a>
         </div>
 
-        <div className="mt-8 flex flex-col gap-10 md:mt-[40px] md:gap-[40px]">
+        <div className="mt-8 flex flex-col gap-10 md:mt-[46px] md:gap-[82px]">
           {/* Proyek 1: Portofolio pribadi */}
           <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,550px)_minmax(0,654px)] md:justify-between md:gap-10">
             <div>
@@ -35,7 +35,7 @@ export default function Projects() {
               <h3 className="mt-3 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[38px]">
                 Portofolio pribadi
               </h3>
-              <p className="mt-3 max-w-[505px] text-base font-light leading-[1.45] text-on-surface-variant md:text-[21px]">
+              <p className="mt-3 max-w-[505px] text-base font-light leading-[1.3] text-on-surface-variant md:text-[21px] md:leading-[25.5px]">
                 Desain situs satu halaman untuk memperkenalkan latar pendidikan,
                 keahlian, dan karya dalam satu alur yang mudah dipindai.
               </p>
@@ -63,11 +63,9 @@ export default function Projects() {
             </div>
           </article>
 
-          <div aria-hidden className="h-px w-full bg-[#e4dad5]" />
-
           {/* Proyek 2: Cashflow */}
           <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,654px)_minmax(0,550px)] md:justify-between md:gap-10">
-            <div className="flex min-h-[280px] flex-col items-center justify-between gap-6 bg-[#dfeee6] px-6 py-6 sm:flex-row md:min-h-[340px] md:px-[28px] md:py-[20px]">
+            <div className="flex min-h-[280px] flex-col items-center justify-between gap-6 bg-[#dfeee6] px-6 py-6 sm:flex-row md:h-[340px] md:px-[28px] md:py-[20px]">
               <div className="w-full max-w-[248px]">
                 <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#124936]">
                   Cashflow / Mobile
@@ -144,7 +142,7 @@ export default function Projects() {
               <h3 className="mt-3 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[38px]">
                 Cashflow
               </h3>
-              <p className="mt-3 max-w-[505px] text-base font-light leading-[1.45] text-on-surface-variant md:text-[21px]">
+              <p className="mt-3 max-w-[490px] text-base font-light leading-[1.3] text-on-surface-variant md:text-[21px] md:leading-[25.5px]">
                 Aplikasi pencatatan arus kas pribadi yang dibuat dengan Flutter
                 dan Dart untuk membantu melihat pemasukan dan pengeluaran dalam
                 satu tempat.

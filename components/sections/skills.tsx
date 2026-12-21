@@ -2,7 +2,7 @@ const skills = [
   {
     title: "Front End Developer",
     description:
-      "Building responsive, accessible web interfaces with clean structure and modern layouts—focused on turning designs into fast, maintainable code.",
+      "Building responsive, accessible web interfaces with clean structure and modern layouts—​focused on turning designs into fast, maintainable code.",
   },
   {
     title: "UI/UX Design",
@@ -24,24 +24,24 @@ const skills = [
 export default function Skills() {
   return (
     <section id="keahlian" className="bg-surface">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:py-[70px]">
-        <p className="text-base font-light text-primary md:text-[20px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:py-0 md:pb-[64px] md:pl-[81px] md:pr-[145px] md:pt-[95px]">
+        <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           02 / Skills
         </p>
-        <h2 className="mt-1 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+        <h2 className="mt-[6px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
           Keahlian
         </h2>
 
-        <ul className="mt-8 md:mt-[57px]">
+        <ul className="mt-8 md:mt-[13px]">
           {skills.map((skill) => (
             <li
               key={skill.title}
-              className="grid grid-cols-1 gap-2 border-b border-black py-6 md:grid-cols-[320px_minmax(0,1fr)] md:items-center md:gap-6 md:py-8"
+              className="grid grid-cols-1 gap-2 border-b border-black py-6 md:h-[132px] md:grid-cols-[382px_minmax(0,810px)] md:items-center md:gap-0 md:py-0"
             >
               <h3 className="font-serif text-xl font-semibold text-black md:text-[32px] md:leading-[1.1]">
                 {skill.title}
               </h3>
-              <p className="max-w-[835px] text-base font-light leading-[1.45] text-on-surface-variant md:text-[20px]">
+              <p className="text-base font-normal leading-[1.3] text-on-surface-variant md:max-w-[808px] md:text-[20px] md:leading-[24px]">
                 {skill.description}
               </p>
             </li>

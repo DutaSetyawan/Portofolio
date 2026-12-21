@@ -33,7 +33,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 gap-x-[22px] gap-y-[26px] sm:grid-cols-2"
+      className="grid grid-cols-1 gap-x-[22px] gap-y-[22px] sm:grid-cols-2"
     >
       <div>
         <label htmlFor="name" className={labelClass}>
@@ -73,7 +73,7 @@ export default function ContactForm() {
           id="brief"
           name="brief"
           required
-          rows={4}
+          rows={3}
           placeholder="Tell me about the role or project..."
           className={`${fieldClass} min-h-[104px] resize-y py-3`}
         />

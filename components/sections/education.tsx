@@ -2,27 +2,27 @@ export default function Education() {
   return (
     <section
       id="pendidikan"
-      className="border-b border-[#b9b9b9] bg-surface-low"
+      className="border-b border-outline-variant bg-surface-low"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:py-[60px]">
-        <p className="text-base font-light text-primary md:text-[20px]">
+      <div className="mx-auto w-full max-w-[1440px] px-6 pb-16 pt-14 md:px-[90px] md:pb-[132px] md:pt-[14px]">
+        <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
           01 / Education
         </p>
-        <h2 className="mt-1 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
+        <h2 className="mt-[6px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[32px]">
           PENDIDIKAN
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[50px] md:grid-cols-[minmax(0,536px)_1px_minmax(0,472px)] md:items-stretch md:justify-between md:gap-0">
+        <div className="mt-8 grid grid-cols-1 gap-10 md:mt-[10px] md:grid-cols-[536px_1px_472px] md:items-stretch md:gap-x-[100px]">
           <div>
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-serif text-xl font-semibold text-on-surface md:text-[24px]">
                 UNJ
               </h3>
-              <span className="text-sm font-light text-on-surface-variant md:text-[20px]">
+              <span className="text-sm font-light text-on-surface-variant md:text-[17px]">
                 2024 - Sekarang
               </span>
             </div>
-            <p className="mt-5 text-base font-light leading-[1.45] text-on-surface-variant md:text-[20px]">
+            <p className="mt-4 text-base font-light leading-[1.3] text-on-surface-variant md:text-[19px] md:leading-[23px]">
               Studying Computer Science at the Faculty of Mathematics and
               Natural Sciences, Universitas Negeri Jakarta. Currently in my
               fifth semester, building small functional apps like a personal
@@ -36,7 +36,7 @@ export default function Education() {
             <h3 className="font-serif text-lg font-semibold text-on-surface md:text-[24px]">
               RINGKASAN AKADEMIK
             </h3>
-            <p className="mt-4 text-base font-light leading-[1.45] text-on-surface-variant md:mt-5 md:text-[20px]">
+            <p className="mt-4 text-base font-light leading-[1.3] text-on-surface-variant md:mt-6 md:text-[19px] md:leading-[23px]">
               I am currently in my third year of Computer Science at Universitas
               Negeri Jakarta, expecting to graduate in 2028. My coursework
               started with calculus, discrete mathematics, and core programming
