@@ -1,7 +1,9 @@
 import SiteHeader from "@/components/site-header";
 import Education from "@/components/sections/education";
 import Hero from "@/components/sections/hero";
+import Projects from "@/components/sections/projects";
 import Skills from "@/components/sections/skills";
+import Tools from "@/components/sections/tools";
 
 export default function Home() {
   return (
@@ -11,6 +13,8 @@ export default function Home() {
         <Hero />
         <Education />
         <Skills />
+        <Tools />
+        <Projects />
       </main>
     </>
   );
