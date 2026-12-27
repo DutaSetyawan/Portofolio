@@ -1,5 +1,6 @@
 export type TechName =
   | "react"
+  | "nextjs"
   | "typescript"
   | "tailwind"
   | "flutter"
@@ -13,9 +14,11 @@ export type TechName =
 export default function TechIcon({ name }: { name: TechName }) {
   return (
     <svg
-      aria-hidden
+      aria-hidden="true"
       viewBox="0 0 16 16"
-      className="size-[22px] shrink-0"
+      width={20}
+      height={20}
+      className="size-5 shrink-0"
       fill="none"
     >
       {name === "react" && (
@@ -25,6 +28,32 @@ export default function TechIcon({ name }: { name: TechName }) {
           <ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(60 8 8)" />
           <ellipse cx="8" cy="8" rx="6.5" ry="2.5" transform="rotate(120 8 8)" />
         </g>
+      )}
+
+      {name === "nextjs" && (
+        <>
+          <circle
+            cx="8"
+            cy="8"
+            r="6.5"
+            fill="#0d0b0d"
+            stroke="#faf8f5"
+            strokeWidth="0.9"
+          />
+          <path
+            d="M5.6 11V5.2l5.6 7.1"
+            stroke="#faf8f5"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10.4 5.2v3.6"
+            stroke="#faf8f5"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+        </>
       )}
 
       {name === "typescript" && (
@@ -95,7 +124,7 @@ export default function TechIcon({ name }: { name: TechName }) {
       )}
 
       {name === "storage" && (
-        <g stroke="#b05567" strokeWidth="1.1">
+        <g stroke="#e9924a" strokeWidth="1.1">
           <ellipse cx="8" cy="4" rx="5" ry="2.1" />
           <path d="M3 4v4c0 1.2 2.2 2.1 5 2.1s5-.9 5-2.1V4" />
           <path d="M3 8v4c0 1.2 2.2 2.1 5 2.1s5-.9 5-2.1V8" />
@@ -103,7 +132,7 @@ export default function TechIcon({ name }: { name: TechName }) {
       )}
 
       {name === "serverless" && (
-        <g stroke="#b05567" strokeWidth="1.1" strokeLinejoin="round">
+        <g stroke="#e9924a" strokeWidth="1.1" strokeLinejoin="round">
           <path d="M3.2 11.2h8.4a2.6 2.6 0 0 0 .4-5.2A4.3 4.3 0 0 0 3.7 6.4a2.4 2.4 0 0 0-.5 4.8Z" />
           <path d="M6 8.6 8 6.6l2 2M8 6.6v4" strokeLinecap="round" />
         </g>

@@ -1,162 +1,111 @@
-const portfolioTags = ["Figma", "UI/UX", "Desain web"];
-const cashflowTags = ["Flutter", "Dart"];
+"use client";
+
+import Link from "next/link";
+import CardReveal from "@/components/card-reveal";
+import ProjectVisual from "@/components/project-visual";
+import { useLanguage, type ProjectEntry } from "@/lib/i18n";
 
 const tagClass =
-  "rounded-full bg-surface-low px-[18px] py-[9px] text-[14px] font-semibold text-primary";
+  "rounded-full border border-stage-outline bg-stage-elevated px-3.5 py-1.5 text-xs font-medium text-accent md:text-sm";
+
+function ProjectMeta({
+  project,
+  viewDetail,
+}: {
+  project: ProjectEntry;
+  viewDetail: string;
+}) {
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2.5">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-accent">
+          {project.kicker}
+        </p>
+        <span className="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-accent">
+          {project.status}
+        </span>
+      </div>
+
+      <h3 className="mt-3 font-serif text-2xl font-semibold leading-[1.15] text-on-stage transition-colors duration-150 group-hover:text-accent md:text-[34px]">
+        {project.title}
+      </h3>
+      <p className="mt-3 max-w-[56ch] text-base font-normal leading-relaxed text-on-stage-variant md:text-[17px]">
+        {project.description}
+      </p>
+
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <li key={tag} className={tagClass}>
+            {tag}
+          </li>
+        ))}
+      </ul>
+
+      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 transition-transform duration-150 group-hover:translate-x-1 group-hover:underline">
+        {viewDetail}
+        <span aria-hidden="true">→</span>
+      </span>
+    </div>
+  );
+}
 
 export default function Projects() {
+  const { t } = useLanguage();
+  const p = t.projects;
+  const [portfolio, cashflow] = p.items;
+
   return (
-    <section id="proyek" className="bg-surface">
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-[90px] md:pb-[150px] md:pt-[72px]">
-        <div className="flex items-center justify-between gap-4">
+    <section id="proyek" className="relative scroll-mt-24 overflow-hidden">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-16 md:px-10 md:pb-24 md:pt-20 lg:px-16 xl:px-[90px]">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-base font-light leading-[1.3] text-primary md:text-[20px]">
-              03 / Project
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent md:text-sm">
+              {p.label}
             </p>
-            <h2 className="mt-[10px] font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[clamp(32px,2.22vw,44px)]">
-              Proyek
+            <h2 className="mt-2 font-serif text-3xl font-semibold leading-[1.12] text-on-stage md:text-[clamp(32px,2.4vw,44px)]">
+              {p.title}
             </h2>
           </div>
-          <a
-            href="#proyek"
-            className="inline-flex shrink-0 items-center justify-center rounded-[6px] bg-primary px-5 py-[10px] text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#540113] md:text-[16px]"
+          <Link
+            href="/projects"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-stage-outline bg-stage-container px-5 text-sm font-semibold text-on-stage transition-colors duration-150 hover:border-accent hover:text-accent"
           >
-            Lihat semua proyek
-          </a>
+            {p.moreCta}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
-        <div className="mt-8 flex flex-col gap-10 md:mt-[46px] md:gap-[82px]">
+        <div className="mt-8 flex flex-col gap-6 md:mt-11 md:gap-8">
           {/* Proyek 1: Portofolio pribadi */}
-          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,550fr)_minmax(0,654fr)] md:gap-x-[56px]">
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.02em] text-primary md:text-[15px]">
-                Konsep Desain Web
-              </p>
-              <h3 className="mt-3 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[38px]">
-                Portofolio pribadi
-              </h3>
-              <p className="mt-3 max-w-[505px] text-base font-light leading-[1.3] text-on-surface-variant md:text-[21px] md:leading-[25.5px]">
-                Desain situs satu halaman untuk memperkenalkan latar pendidikan,
-                keahlian, dan karya dalam satu alur yang mudah dipindai.
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {portfolioTags.map((tag) => (
-                  <li key={tag} className={tagClass}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex min-h-[280px] flex-col justify-between bg-primary p-6 text-white md:aspect-[654/340] md:min-h-0 md:h-auto md:p-[36px]">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.04em] md:text-[15px]">
-                01 / Studi Konsep
-              </p>
-              <p className="max-w-[558px] font-serif text-4xl font-semibold leading-[1.02] md:text-[clamp(65px,4.5vw,88px)]">
-                Portofolio
-                <br />
-                pribadi
-              </p>
-              <p className="text-xs font-semibold uppercase tracking-[0.04em] md:text-[14px]">
-                Duta Setyawan / Desain Web
-              </p>
-            </div>
-          </article>
+          <CardReveal>
+            <Link
+              href={`/projects/${portfolio.id}`}
+              className="card-interactive group grid grid-cols-1 items-center gap-6 rounded-2xl border border-stage-outline/80 bg-stage-container/50 p-5 hover:bg-stage-container md:grid-cols-[minmax(0,1fr)_minmax(0,340px)] md:gap-x-6 md:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-x-9 lg:p-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,620px)] xl:gap-x-12"
+            >
+              <div className="order-2 md:order-1">
+                <ProjectMeta project={portfolio} viewDetail={p.viewDetail} />
+              </div>
+              <div className="order-1 md:order-2">
+                <ProjectVisual id={portfolio.id} copy={p} />
+              </div>
+            </Link>
+          </CardReveal>
 
           {/* Proyek 2: Cashflow */}
-          <article className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,654fr)_minmax(0,550fr)] md:gap-x-[56px]">
-            <div className="flex min-h-[280px] flex-col items-center justify-between gap-6 bg-[#dfeee6] px-6 py-6 sm:flex-row md:aspect-[654/340] md:min-h-0 md:h-auto md:px-[28px] md:py-[20px]">
-              <div className="w-full max-w-[248px]">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#124936]">
-                  Cashflow / Mobile
-                </p>
-                <p className="mt-3 font-serif text-3xl font-semibold leading-[1.05] text-[#0f3b2e] md:text-[clamp(44px,3.05vw,58px)]">
-                  Arus kas
-                  <br />
-                  dalam satu
-                  <br />
-                  tampilan.
-                </p>
-                <p className="mt-4 text-[13px] font-semibold text-[#124936]">
-                  Ilustrasi antarmuka
-                </p>
-              </div>
-
-              {/* Mockup aplikasi */}
-              <div className="w-full max-w-[292px] shrink-0 rounded-[18px] border border-[#d9e6de] bg-white px-3.5 py-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[17px] font-semibold text-[#0f3b2e]">
-                    Cashflow
-                  </span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#124936]">
-                    Contoh Data
-                  </span>
-                </div>
-
-                <div className="mt-2.5 rounded-[10px] bg-[#124936] px-[13px] py-2.5 text-white">
-                  <p className="text-xs font-semibold">Arus kas bersih</p>
-                  <p className="mt-0.5 font-serif text-2xl font-semibold leading-none md:text-[29px]">
-                    Rp1.250.000
-                  </p>
-                </div>
-
-                <div className="mt-2.5 grid grid-cols-2 gap-2">
-                  <div className="rounded-[7px] bg-[#dfeee6] px-2 py-1.5">
-                    <p className="text-[11px] font-semibold text-[#124936]">
-                      Pemasukan
-                    </p>
-                    <p className="mt-0.5 text-[13px] font-semibold text-[#0f3b2e]">
-                      Rp2.000.000
-                    </p>
-                  </div>
-                  <div className="rounded-[7px] bg-[#dfeee6] px-2 py-1.5">
-                    <p className="text-[11px] font-semibold text-[#124936]">
-                      Pengeluaran
-                    </p>
-                    <p className="mt-0.5 text-[13px] font-semibold text-[#0f3b2e]">
-                      Rp750.000
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3">
-                  <p className="text-[13px] font-semibold text-[#0f3b2e]">
-                    Transaksi terbaru
-                  </p>
-                  <div className="mt-1 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#124936]">
-                      Belanja harian
-                    </span>
-                    <span className="text-xs font-semibold text-[#0f3b2e]">
-                      −Rp85.000
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.02em] text-primary md:text-[15px]">
-                Aplikasi Mobile
-              </p>
-              <h3 className="mt-3 font-serif text-2xl font-semibold leading-[1.15] text-on-surface md:text-[38px]">
-                Cashflow
-              </h3>
-              <p className="mt-3 max-w-[490px] text-base font-light leading-[1.3] text-on-surface-variant md:text-[21px] md:leading-[25.5px]">
-                Aplikasi pencatatan arus kas pribadi yang dibuat dengan Flutter
-                dan Dart untuk membantu melihat pemasukan dan pengeluaran dalam
-                satu tempat.
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {cashflowTags.map((tag) => (
-                  <li key={tag} className={tagClass}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+          <CardReveal delay={80}>
+            <Link
+              href={`/projects/${cashflow.id}`}
+              className="card-interactive group grid grid-cols-1 items-center gap-6 rounded-2xl border border-stage-outline/80 bg-stage-container/50 p-5 hover:bg-stage-container md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-x-6 md:p-6 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-x-9 lg:p-8 xl:grid-cols-[minmax(0,620px)_minmax(0,1fr)] xl:gap-x-12"
+            >
+              <ProjectVisual id={cashflow.id} copy={p} />
+              <ProjectMeta project={cashflow} viewDetail={p.viewDetail} />
+            </Link>
+          </CardReveal>
         </div>
+
+        <p className="mt-8 rounded-xl border border-dashed border-stage-outline bg-stage-elevated/50 px-5 py-4 text-sm leading-relaxed text-on-stage-variant">
+          {p.wipNote}
+        </p>
       </div>
     </section>
   );

@@ -1,15 +1,41 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { useLanguage } from "@/lib/i18n";
+
+type FormErrors = {
+  name?: string;
+  email?: string;
+  brief?: string;
+};
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const labelClass =
-  "mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-[#beb0b6] md:text-[14px]";
+  "mb-2 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-on-stage-variant md:text-[13px]";
 
-const fieldClass =
-  "w-full rounded-none border border-stage-outline bg-stage px-4 text-[17px] font-semibold text-white placeholder:font-semibold placeholder:text-[#9c8f97] transition-colors duration-150 focus:border-white/50 focus:outline-none";
+const fieldBaseClass =
+  "w-full rounded-lg border bg-stage px-3.5 text-[15px] font-normal text-on-stage placeholder:font-normal placeholder:text-on-stage-muted transition-colors duration-150 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function ContactForm() {
+  const { t } = useLanguage();
+  const f = t.contact.form;
+
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const briefRef = useRef<HTMLTextAreaElement>(null);
+
+  function clearError(field: keyof FormErrors) {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -19,8 +45,31 @@ export default function ContactForm() {
     const email = String(data.get("email") ?? "").trim();
     const brief = String(data.get("brief") ?? "").trim();
 
+    const nextErrors: FormErrors = {};
+    if (!name) nextErrors.name = f.errors.name;
+    if (!email) {
+      nextErrors.email = f.errors.emailRequired;
+    } else if (!EMAIL_PATTERN.test(email)) {
+      nextErrors.email = f.errors.emailInvalid;
+    }
+    if (!brief) nextErrors.brief = f.errors.brief;
+
+    if (Object.keys(nextErrors).length > 0) {
+      setSent(false);
+      setErrors(nextErrors);
+      if (nextErrors.name) {
+        nameRef.current?.focus();
+      } else if (nextErrors.email) {
+        emailRef.current?.focus();
+      } else if (nextErrors.brief) {
+        briefRef.current?.focus();
+      }
+      return;
+    }
+
+    setErrors({});
     const subject = encodeURIComponent(
-      `Project inquiry from ${name || "portfolio visitor"}`,
+      `${f.subjectPrefix} ${name || f.visitor}`,
     );
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n${brief}`,
@@ -33,63 +82,107 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 gap-x-[22px] gap-y-[22px] sm:grid-cols-2"
+      noValidate
+      className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2"
     >
+      <p className="text-xs text-on-stage-muted sm:col-span-2">
+        {f.requiredHint}
+      </p>
+
       <div>
         <label htmlFor="name" className={labelClass}>
-          Name
+          {f.name}{" "}
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <input
+          ref={nameRef}
           id="name"
           name="name"
           type="text"
           required
           autoComplete="name"
-          placeholder="Your name"
-          className={`${fieldClass} h-12`}
+          placeholder={f.namePlaceholder}
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
+          onChange={() => clearError("name")}
+          className={`${fieldBaseClass} h-12 ${errors.name ? "border-error" : "border-stage-outline"}`}
         />
+        {errors.name && (
+          <p id="name-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div>
         <label htmlFor="email" className={labelClass}>
-          Email
+          {f.email}{" "}
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <input
+          ref={emailRef}
           id="email"
           name="email"
           type="email"
           required
           autoComplete="email"
-          placeholder="you@example.com"
-          className={`${fieldClass} h-12`}
+          placeholder={f.emailPlaceholder}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "email-error" : undefined}
+          onChange={() => clearError("email")}
+          className={`${fieldBaseClass} h-12 ${errors.email ? "border-error" : "border-stage-outline"}`}
         />
+        {errors.email && (
+          <p id="email-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div className="sm:col-span-2">
         <label htmlFor="brief" className={labelClass}>
-          Role or Project Brief
+          {f.brief}{" "}
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <textarea
+          ref={briefRef}
           id="brief"
           name="brief"
           required
-          rows={3}
-          placeholder="Tell me about the role or project..."
-          className={`${fieldClass} min-h-[104px] resize-y py-3`}
+          rows={4}
+          placeholder={f.briefPlaceholder}
+          aria-invalid={Boolean(errors.brief)}
+          aria-describedby={errors.brief ? "brief-error" : undefined}
+          onChange={() => clearError("brief")}
+          className={`${fieldBaseClass} min-h-[116px] resize-y py-3 ${errors.brief ? "border-error" : "border-stage-outline"}`}
         />
+        {errors.brief && (
+          <p id="brief-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
+            {errors.brief}
+          </p>
+        )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center rounded-[3px] bg-primary px-[26px] py-[15px] text-[15px] font-semibold uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:bg-[#540113] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Send Message
-        </button>
+      <div className="flex flex-col gap-3 sm:col-span-2">
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="submit"
+            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-on-accent transition-colors duration-150 hover:bg-accent-hover"
+          >
+            {f.submit}
+          </button>
+          <p className="text-xs text-on-stage-muted">{f.mailtoHint}</p>
+        </div>
+
         {sent && (
-          <p role="status" className="text-xs text-[#beb0b6]">
-            Email client terbuka. Kalau tidak terbuka, kirim langsung ke
-            dutasetyawan1203@gmail.com.
+          <p role="status" className="text-sm font-medium text-status">
+            {f.sent}
           </p>
         )}
       </div>
