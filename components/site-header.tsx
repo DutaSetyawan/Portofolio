@@ -57,7 +57,7 @@ export default function SiteHeader() {
   }, [menuOpen]);
 
   const langBtnBase =
-    "inline-flex min-h-8 min-w-9 cursor-pointer items-center justify-center rounded-full px-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 md:min-h-9 md:min-w-10 md:px-3 md:text-xs";
+    "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full px-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 md:min-h-11 md:min-w-11 md:px-3 md:text-xs";
   const langBtnActive = "bg-accent text-on-accent";
   const langBtnIdle = "text-on-stage-variant hover:text-on-stage";
 
@@ -91,18 +91,18 @@ export default function SiteHeader() {
 
       <header className="fixed inset-x-0 top-3 z-50 px-2.5 md:top-4 md:px-5 lg:px-16 xl:px-[90px]">
         <div className="mx-auto w-full max-w-[1260px] rounded-2xl border border-stage-outline bg-[#111012]/90 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md">
-          <div className="flex h-16 w-full items-center justify-between gap-2 px-3 md:h-[72px] md:gap-3 md:px-4 lg:px-7">
+          <div className="flex h-16 w-full items-center justify-between gap-1.5 px-2.5 sm:px-3 md:h-[72px] md:gap-3 md:px-4 lg:px-7">
             <Link
               href={isHome ? "#tentang" : "/"}
               onClick={() => setMenuOpen(false)}
-              className="flex shrink-0 items-center gap-2 rounded-lg text-on-stage transition-colors duration-150 hover:text-accent lg:gap-2.5"
+              className="flex min-w-0 shrink items-center gap-1.5 rounded-lg text-on-stage transition-colors duration-150 hover:text-accent sm:gap-2 lg:gap-2.5"
             >
               <span aria-hidden="true" className="moon-glow inline-flex shrink-0">
                 <svg
                   viewBox="0 0 32 32"
                   width={28}
                   height={28}
-                  className="size-6 md:size-7"
+                  className="size-5 sm:size-6 md:size-7"
                   aria-hidden="true"
                 >
                   <defs>
@@ -120,7 +120,7 @@ export default function SiteHeader() {
                   />
                 </svg>
               </span>
-              <span className="whitespace-nowrap font-serif text-base font-semibold tracking-tight sm:text-lg lg:text-2xl">
+              <span className="truncate whitespace-nowrap font-serif text-[15px] font-semibold tracking-tight sm:text-lg lg:text-2xl">
                 Duta Setyawan
               </span>
             </Link>
@@ -145,11 +145,11 @@ export default function SiteHeader() {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <div
                 role="group"
                 aria-label={t.header.langGroupAria}
-                className="inline-flex shrink-0 items-center rounded-full border border-stage-outline bg-[#1a1618] p-1"
+                className="inline-flex shrink-0 items-center rounded-full border border-stage-outline bg-[#1a1618] p-0.5"
               >
                 <button
                   type="button"

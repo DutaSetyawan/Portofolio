@@ -24,11 +24,11 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Duta Setyawan — UI/UX Designer & Front-End Developer",
+  title: "Duta Setyawan · UI/UX Designer & Front-End Developer",
   description:
     "Portofolio Duta Setyawan, mahasiswa Ilmu Komputer FMIPA UNJ dengan fokus desain UI/UX dan pengembangan front-end.",
   openGraph: {
-    title: "Duta Setyawan — UI/UX Designer & Front-End Developer",
+    title: "Duta Setyawan · UI/UX Designer & Front-End Developer",
     description:
       "Mahasiswa Ilmu Komputer FMIPA UNJ. Fokus pada desain UI/UX, front-end web, mobile Flutter, dan integrasi AI.",
     type: "website",

@@ -3,7 +3,7 @@ import ProjectsArchive from "@/components/projects-archive";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Proyek — Duta Setyawan",
+  title: "Proyek · Duta Setyawan",
   description:
     "Kumpulan karya pilihan desain UI/UX, pengembangan front-end, dan aplikasi mobile oleh Duta Setyawan.",
 };

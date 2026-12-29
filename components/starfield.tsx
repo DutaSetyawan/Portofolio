@@ -21,10 +21,10 @@ function makeStars(count: number, seed: number) {
       top: random() * 100,
       size,
       bright: size > 2,
-      duration: 4 + random() * 4.5,
-      delay: -random() * 7,
-      minOpacity: 0.1 + random() * 0.18,
-      maxOpacity: 0.42 + random() * 0.35,
+      duration: 5.5 + random() * 4,
+      delay: -random() * 8,
+      minOpacity: 0.16 + random() * 0.14,
+      maxOpacity: 0.42 + random() * 0.26,
     };
   });
 }
@@ -54,7 +54,7 @@ export default function Starfield({
               animationDuration: `${star.duration}s`,
               animationDelay: `${star.delay}s`,
               boxShadow: star.bright
-                ? "0 0 4px rgba(255, 255, 255, 0.75)"
+                ? "0 0 4px rgba(255, 255, 255, 0.65)"
                 : undefined,
               "--star-min": star.minOpacity,
               "--star-max": star.maxOpacity,

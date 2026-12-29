@@ -5,7 +5,7 @@
   --color-stage: #0d0b0d;
   --color-stage-elevated: #141013;
   --color-stage-container: #181417;
-  --color-stage-outline: #3a3137;
+  --color-stage-outline: #6e6069;
 
   /* Text on dark */
   --color-on-stage: #faf8f5;
@@ -16,7 +16,6 @@
   --color-accent: #e9924a;
   --color-accent-hover: #f3a867;
   --color-on-accent: #141013;
-  --color-editorial-red: #6b0217;
   --color-status: #34d399;
   --color-error: #f87171;
 
@@ -29,6 +28,27 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6.5rem;
+}
+
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 body {
@@ -56,29 +76,16 @@ body {
 @keyframes twinkle {
   0%,
   100% {
-    opacity: var(--star-min, 0.15);
-    transform: scale(0.85);
+    opacity: var(--star-min, 0.2);
   }
   50% {
-    opacity: var(--star-max, 0.75);
-    transform: scale(1.1);
+    opacity: var(--star-max, 0.65);
   }
 }
 
 .moon-glow {
-  animation: moon-glow 4.5s ease-in-out infinite;
-}
-
-@keyframes moon-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 4px rgba(255, 236, 179, 0.65))
-      drop-shadow(0 0 10px rgba(255, 214, 120, 0.35));
-  }
-  50% {
-    filter: drop-shadow(0 0 8px rgba(255, 236, 179, 0.9))
-      drop-shadow(0 0 16px rgba(255, 214, 120, 0.5));
-  }
+  filter: drop-shadow(0 0 6px rgba(255, 236, 179, 0.5))
+    drop-shadow(0 0 12px rgba(255, 214, 120, 0.25));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,22 +120,6 @@ body {
       #2b1d1e 94%,
       #120d10 100%
     );
-}
-
-.dot-glow {
-  animation: dot-glow 2.4s ease-in-out infinite;
-}
-
-@keyframes dot-glow {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 6px 1px rgba(52, 211, 153, 0.55);
-  }
-  50% {
-    opacity: 0.7;
-    box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.75);
-  }
 }
 
 .bg-grid-dark {
@@ -199,5 +190,38 @@ body {
   .card-reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
+  }
+
+  .modal-backdrop,
+  .modal-panel {
+    animation: none;
+  }
+}
+
+.modal-backdrop {
+  animation: modal-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.modal-panel {
+  animation: modal-pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }

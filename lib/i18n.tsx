@@ -9,19 +9,17 @@ import {
 } from "react";
 import {
   dictionary,
-  PROJECT_SLUGS,
   type DictionaryCopy,
   type Lang,
   type ProjectEntry,
   type ProjectId,
 } from "@/lib/i18n-data";
 
-export { PROJECT_SLUGS, dictionary, type Lang, type ProjectEntry, type ProjectId };
+export { type Lang, type ProjectEntry, type ProjectId };
 
 type LanguageContextValue = {
   lang: Lang;
   setLang: (next: Lang) => void;
-  toggleLang: () => void;
   t: DictionaryCopy;
 };
 
@@ -30,10 +28,16 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = "duta-lang";
 
 const listeners = new Set<() => void>();
+let memoryLang: Lang | null = null;
 
 function getStoredLang(): Lang {
+  if (memoryLang !== null) return memoryLang;
   if (typeof window === "undefined") return "id";
-  return window.localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "id";
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "id";
+  } catch {
+    return "id";
+  }
 }
 
 function getServerLang(): Lang {
@@ -48,7 +52,12 @@ function subscribeLang(callback: () => void) {
 }
 
 function storeLang(next: Lang) {
-  window.localStorage.setItem(STORAGE_KEY, next);
+  memoryLang = next;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Storage unavailable (private mode or blocked); keep in-memory selection.
+  }
   listeners.forEach((listener) => listener());
 }
 
@@ -63,14 +72,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     storeLang(next);
   }
 
-  function toggleLang() {
-    storeLang(lang === "id" ? "en" : "id");
-  }
-
   return (
-    <LanguageContext.Provider
-      value={{ lang, setLang, toggleLang, t: dictionary[lang] }}
-    >
+    <LanguageContext.Provider value={{ lang, setLang, t: dictionary[lang] }}>
       {children}
     </LanguageContext.Provider>
   );

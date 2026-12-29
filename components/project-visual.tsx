@@ -1,12 +1,36 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Starfield from "@/components/starfield";
 import { useLanguage } from "@/lib/i18n";
 import type { DictionaryCopy, ProjectId } from "@/lib/i18n-data";
+import cashflowCover from "@/public/projects/cashflow.png";
+import ceklabelCover from "@/public/projects/ceklabel.jpg";
+import mepayCover from "@/public/projects/mepay.png";
 import portrait from "@/public/portrait.jpg";
 
 type ProjectsCopy = DictionaryCopy["projects"];
+
+const IMAGE_COVERS: Record<
+  Exclude<ProjectId, "portfolio">,
+  { src: StaticImageData; bg: string; alt: (copy: ProjectsCopy) => string }
+> = {
+  ceklabel: {
+    src: ceklabelCover,
+    bg: "bg-[#0b1014]",
+    alt: (copy) => copy.ceklabel.imageAlt,
+  },
+  cashflow: {
+    src: cashflowCover,
+    bg: "bg-[#070d0d]",
+    alt: (copy) => copy.cashflow.imageAlt,
+  },
+  mepay: {
+    src: mepayCover,
+    bg: "bg-[#0b0608]",
+    alt: (copy) => copy.mepay.imageAlt,
+  },
+};
 
 export default function ProjectVisual({
   id,
@@ -64,73 +88,22 @@ export default function ProjectVisual({
     );
   }
 
-  const mock = copy.cashflow.mock;
+  const cover = IMAGE_COVERS[id];
 
   return (
-    <div className="@container overflow-hidden rounded-2xl">
-      <div className="flex min-h-[340px] flex-col items-center justify-center gap-5 rounded-2xl bg-[#dfeee6] px-6 py-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] sm:aspect-[5/4] sm:min-h-0">
-        <div className="w-full max-w-[300px] text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#124936]">
-            {copy.cashflow.panelKicker}
-          </p>
-          <p className="mt-2 font-serif text-2xl font-semibold leading-[1.08] text-[#0f3b2e] @sm:text-3xl">
-            {copy.cashflow.panelTitle[0]} {copy.cashflow.panelTitle[1]}{" "}
-            {copy.cashflow.panelTitle[2]}
-          </p>
-          <p className="mt-2 text-xs font-semibold text-[#124936]">
-            {copy.cashflow.panelNote}
-          </p>
-        </div>
-
-        {/* Mockup aplikasi */}
-        <div className="w-full min-w-0 max-w-[332px] rounded-2xl border border-[#d9e6de] bg-white px-4 py-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-base font-semibold text-[#0f3b2e]">
-              {mock.app}
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#124936]">
-              {mock.sample}
-            </span>
-          </div>
-
-          <div className="mt-2.5 rounded-xl bg-[#124936] px-3.5 py-2.5 text-white">
-            <p className="text-xs font-medium text-white/90">{mock.netLabel}</p>
-            <p className="mt-0.5 font-serif text-2xl font-semibold leading-none md:text-[28px]">
-              {mock.netValue}
-            </p>
-          </div>
-
-          <div className="mt-2.5 grid grid-cols-2 gap-2">
-            <div className="rounded-lg bg-[#dfeee6] px-2.5 py-1.5">
-              <p className="text-[11px] font-medium text-[#124936]">
-                {mock.incomeLabel}
-              </p>
-              <p className="mt-0.5 text-xs font-semibold text-[#0f3b2e]">
-                {mock.incomeValue}
-              </p>
-            </div>
-            <div className="rounded-lg bg-[#dfeee6] px-2.5 py-1.5">
-              <p className="text-[11px] font-medium text-[#124936]">
-                {mock.expenseLabel}
-              </p>
-              <p className="mt-0.5 text-xs font-semibold text-[#0f3b2e]">
-                {mock.expenseValue}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-3">
-            <p className="text-xs font-semibold text-[#0f3b2e]">{mock.recent}</p>
-            <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-xs font-normal text-[#124936]">
-                {mock.recentItem}
-              </span>
-              <span className="text-xs font-semibold text-[#0f3b2e]">
-                {mock.recentValue}
-              </span>
-            </div>
-          </div>
-        </div>
+    <div
+      className={`overflow-hidden rounded-2xl border border-stage-outline ${cover.bg}`}
+    >
+      <div
+        className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl ${cover.bg} transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] sm:aspect-[5/4]`}
+      >
+        <Image
+          src={cover.src}
+          alt={cover.alt(copy)}
+          placeholder="blur"
+          sizes="(min-width: 1280px) 620px, (min-width: 1024px) 500px, (min-width: 768px) 340px, 100vw"
+          className="h-full w-full object-contain"
+        />
       </div>
     </div>
   );

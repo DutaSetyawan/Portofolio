@@ -10,7 +10,11 @@ const CONTACT_EMAIL = "dutasetyawan1203@gmail.com";
 
 const SOCIAL_LINKS: Array<{ label: string; href: string }> = [
   { label: "GitHub", href: "https://github.com/DutaSetyawan" },
-  // { label: "LinkedIn", href: "https://www.linkedin.com/in/YOUR_USERNAME" },
+  { label: "Instagram", href: "https://www.instagram.com/dutasetyawan12/" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/duta-setyawan-a86707204/",
+  },
 ];
 
 export default function Contact() {
@@ -76,7 +80,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-stage-outline bg-stage-elevated px-3.5 py-2 text-xs font-semibold text-on-stage transition-colors duration-150 hover:border-accent hover:text-accent"
+                  className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-stage-outline bg-stage-elevated px-4 py-2 text-xs font-semibold text-on-stage transition-colors duration-150 hover:border-accent hover:text-accent"
                 >
                   {copied ? c.emailCopied : c.copyEmail}
                 </button>
@@ -97,26 +101,17 @@ export default function Contact() {
         <footer className="mt-12 flex flex-col justify-between gap-3 border-t border-stage-outline/70 pb-8 pt-6 font-mono text-xs font-medium uppercase tracking-[0.08em] text-on-stage-variant sm:flex-row sm:items-center md:mt-16 md:pb-12">
           <p>{c.copyright}</p>
           <div className="flex flex-wrap gap-6">
-            {SOCIAL_LINKS.length > 0 ? (
-              SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors duration-150 hover:text-accent"
-                >
-                  {link.label}
-                </a>
-              ))
-            ) : (
+            {SOCIAL_LINKS.map((link) => (
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="transition-colors duration-150 hover:text-accent"
               >
-                {CONTACT_EMAIL}
+                {link.label}
               </a>
-            )}
+            ))}
           </div>
         </footer>
       </div>

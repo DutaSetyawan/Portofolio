@@ -1,7 +1,19 @@
 export type Lang = "id" | "en";
 
-export const PROJECT_SLUGS = ["portfolio", "cashflow"] as const;
+export const PROJECT_SLUGS = [
+  "ceklabel",
+  "portfolio",
+  "cashflow",
+  "mepay",
+] as const;
 export type ProjectId = (typeof PROJECT_SLUGS)[number];
+
+export type ProjectCaseStudy = {
+  problem: string;
+  planning: string;
+  architecture: string;
+  result: string;
+};
 
 export type ProjectEntry = {
   id: ProjectId;
@@ -13,7 +25,7 @@ export type ProjectEntry = {
   year: string;
   role: string;
   overview: string;
-  highlights: string[];
+  caseStudy: ProjectCaseStudy;
   liveUrl?: string;
   repoUrl?: string;
 };
@@ -35,17 +47,17 @@ const id = {
   },
   hero: {
     tagline:
-      "Mahasiswa Ilmu Komputer di FMIPA UNJ. Fokus pada desain UI/UX dan pengembangan front-end, dengan ruang untuk menangani tugas software lain sesuai kebutuhan.",
+      "Mahasiswa Ilmu Komputer di FMIPA UNJ. Merancang antarmuka di Figma dan membangun aplikasi web (React, Next.js) serta mobile (Flutter).",
     actions: {
       projects: "Lihat proyek",
-      skills: "Keahlian",
       contact: "Kontak",
+      cv: "Unduh CV",
     },
     portraitAlt: "Foto Duta Setyawan",
-    caption: "Open for work",
+    caption: "Terbuka untuk peluang kerja",
   },
   education: {
-    label: "01 / Pendidikan",
+    label: "01",
     title: "PENDIDIKAN",
     institusi: "Institusi",
     fields: [
@@ -61,18 +73,17 @@ const id = {
     ],
     stats: [
       { value: "2+", label: "Tahun Pengalaman" },
-      { value: "13+", label: "Proyek Selesai" },
-      { value: "6+", label: "Sertifikat" },
+      { value: "4", label: "Proyek Pilihan" },
     ],
   },
   skills: {
-    label: "02 / Keahlian & Tools",
+    label: "02",
     title: "Keahlian & Tools",
     items: [
       {
         title: "Front End Developer",
         description:
-          "Membangun antarmuka web yang responsif dan aksesibel dengan struktur bersih dan tata letak modern—fokus mengubah desain menjadi kode yang cepat dan mudah dirawat.",
+          "Membangun antarmuka web yang responsif dan aksesibel dengan struktur bersih dan tata letak modern, fokus mengubah desain menjadi kode yang cepat dan mudah dirawat.",
       },
       {
         title: "UI/UX Design",
@@ -116,18 +127,15 @@ const id = {
     ],
   },
   projects: {
-    label: "03 / Proyek",
+    label: "03",
     title: "Proyek",
     moreCta: "Lihat semua proyek",
     viewDetail: "Lihat detail",
     backToHome: "Kembali ke beranda",
-    backToProjects: "Semua proyek",
     pageTitle: "Semua Proyek",
     pageSubtitle:
       "Kumpulan karya pilihan dan eksplorasi. Proyek lain akan ditambahkan seiring dokumentasi selesai.",
-    statusSummary: "2 karya pilihan · Lainnya segera hadir",
-    wipNote:
-      "Sebagian proyek kuliah dan eksplorasi lainnya sedang dalam tahap dokumentasi studi kasus.",
+    statusSummary: "4 karya pilihan · Lainnya segera hadir",
     comingSoonTitle: "Proyek berikutnya",
     comingSoonDesc:
       "Slot ini disiapkan untuk proyek web, mobile, dan UI/UX yang sedang didokumentasikan.",
@@ -135,90 +143,135 @@ const id = {
     repoLabel: "Kode sumber",
     detail: {
       overviewTitle: "Ringkasan",
-      highlightsTitle: "Yang dikerjakan",
-      yearLabel: "Tahun",
-      roleLabel: "Peran",
-      statusLabel: "Status",
-      linksPending:
-        "Tautan demo & repositori akan ditambahkan setelah dokumentasi selesai.",
-      nextProject: "Proyek berikutnya",
-    },
-    statusLabels: {
-      concept: "Konsep Desain",
-      prototype: "Aplikasi Mobile",
-      inProgress: "Dalam Pengembangan",
+      techTitle: "Teknologi",
+      closeLabel: "Tutup detail proyek",
+      sections: {
+        problem: "Masalah",
+        planning: "Perencanaan",
+        architecture: "Arsitektur",
+        result: "Hasil",
+      },
     },
     items: [
       {
+        id: "ceklabel",
+        kicker: "Aplikasi Mobile · Flutter & AI",
+        status: "Proyek Tim",
+        title: "CekLabel",
+        description:
+          "Aplikasi mobile Flutter untuk memindai dan menganalisis label komposisi makanan, skincare, dan obat ringan dengan Hybrid AI Pipeline (ML Kit OCR + Groq/Gemini AI).",
+        tags: ["Flutter", "Dart", "Riverpod", "Gemini API", "ML Kit OCR"],
+        year: "2026",
+        role: "UI/UX & Front-End Flutter (23 dari 31 commit)",
+        repoUrl: "https://github.com/Naufal-A/ceklabel",
+        overview:
+          "Proyek tim yang dibangun dengan arsitektur berlapis Flutter, Dart, dan Riverpod tanpa backend terpisah. Kontribusi saya mencakup sebagian besar antarmuka aplikasi, alur navigasi, mode gelap, layar Tanya AI/Bandingkan, serta dokumentasi README dan dukungan runner Windows.",
+        caseStudy: {
+          problem:
+            "Daftar komposisi kemasan sering kecil dan teknis, sementara bahan berisiko berbeda bagi tiap orang (alergen, pemicu lambung, tipe kulit, atau zat aktif obat).",
+          planning:
+            "Memecah pengalaman menjadi 3 mode fokus (Makanan & Minuman, Skincare, Obat Ringan), profil pantangan personal per domain, serta skema hasil seragam (AMAN, WASPADA, HINDARI).",
+          architecture:
+            "Arsitektur berlapis Flutter + Riverpod tanpa backend tersendiri: Google ML Kit OCR offline dan pre-filter blacklist lokal masuk ke router AI (Groq/Gemini Text AI & Vision AI fallback) dengan cache hash di SharedPreferences.",
+          result:
+            "Pemindaian ulang produk yang sama berjalan instan tanpa token API, mendukung bookmark Aman/Hindari serta riwayat hingga 100 item, dan dilengkapi unit/widget test dasar.",
+        },
+      },
+      {
         id: "portfolio",
-        kicker: "Konsep Desain Web",
-        status: "Konsep Desain",
+        kicker: "Situs Web · Next.js",
+        status: "Situs Web",
         title: "Portofolio pribadi",
         description:
-          "Desain situs satu halaman untuk memperkenalkan latar pendidikan, keahlian, dan karya dalam satu alur yang mudah dipindai.",
-        tags: ["Figma", "UI/UX", "Desain web"],
+          "Situs portofolio satu halaman dua bahasa (ID/EN) yang dibangun dengan Next.js 16, TypeScript, dan Tailwind CSS v4 untuk menampilkan latar pendidikan, keahlian, dan proyek.",
+        tags: ["Next.js", "TypeScript", "Tailwind CSS", "UI/UX"],
         year: "2026",
-        role: "UI/UX & Front-End",
+        role: "Desain & Front-End",
         overview:
-          "Dirancang agar perekrut maupun klien dapat memahami latar pendidikan, keahlian inti, dan karya pilihan dalam satu alur singkat dengan dukungan dua bahasa (Indonesia & Inggris).",
-        highlights: [
-          "Menyusun struktur informasi satu halaman dengan navigasi langsung ke tiap bagian.",
-          "Membangun sistem tipografi Bodoni Moda, Raleway, dan IBM Plex Mono di atas palet gelap bernuansa hangat.",
-          "Menerapkan prinsip aksesibilitas dasar: fokus keyboard jelas, skip link, validasi formulir inline, dan preferensi reduced-motion.",
-        ],
+          "Dibangun agar perekrut maupun klien dapat memahami latar pendidikan, keahlian inti, dan karya pilihan dalam satu alur ringkas dengan dukungan bahasa Indonesia dan Inggris.",
+        caseStudy: {
+          problem:
+            "Perekrut dan klien butuh memahami latar pendidikan, keahlian utama, serta bukti proyek dengan cepat tanpa harus mencari-cari di banyak menu.",
+          planning:
+            "Merancang alur satu halaman dua bahasa (ID/EN) dari Hero sampai Kontak, ditambah popup studi kasus ringkas dan halaman arsip `/projects` yang mudah diperluas.",
+          architecture:
+            "Next.js 16 (App Router dengan static prerender & Cache Components), React 19, TypeScript, dan Tailwind CSS v4 dengan token palet gelap tunggal dan data terpusat di `lib/i18n-data.ts`.",
+          result:
+            "Tampilan responsif dari mobile hingga desktop, lolos ESLint dan TypeScript tanpa error, serta menerapkan skip link, fokus keyboard, focus trap dialog, validasi form inline, dan `prefers-reduced-motion`.",
+        },
       },
       {
         id: "cashflow",
-        kicker: "Aplikasi Mobile",
-        status: "Aplikasi Mobile",
-        title: "Cashflow",
+        kicker: "Aplikasi Mobile · Flutter",
+        status: "Proyek Pribadi",
+        title: "Cash Flow",
         description:
-          "Aplikasi pencatatan arus kas pribadi yang dibuat dengan Flutter dan Dart untuk membantu melihat pemasukan dan pengeluaran dalam satu tempat.",
-        tags: ["Flutter", "Dart"],
-        year: "2025",
-        role: "Mobile Developer",
+          "Aplikasi Flutter offline-first untuk mencatat kas, riwayat transaksi, alokasi budget, dan tabungan dengan perhitungan jatah harian otomatis.",
+        tags: ["Flutter", "Dart", "Hive", "Material 3"],
+        year: "2026",
+        role: "Solo Developer",
         repoUrl: "https://github.com/DutaSetyawan/cashflow",
         overview:
-          "Aplikasi pencatatan keuangan sederhana untuk memantau ringkasan arus kas bersih, total pemasukan, total pengeluaran, serta riwayat transaksi terbaru secara cepat.",
-        highlights: [
-          "Merancang tampilan ringkasan saldo bersih, pemasukan, dan pengeluaran dalam satu layar utama.",
-          "Membangun komponen daftar transaksi terbaru yang ringkas dan mudah dibaca di layar mobile.",
-          "Menggunakan Flutter dan Dart agar mudah dikembangkan lintas platform Android dan iOS.",
-        ],
+          "Dibangun dengan Flutter, Dart, dan penyimpanan lokal Hive tanpa backend. Seluruh ringkasan bulanan (saldo kas aktif, tabungan, hingga jatah aman harian) dihitung langsung dari transaksi agar angka selalu konsisten.",
+        caseStudy: {
+          problem:
+            "Catatan pemasukan dan pengeluaran harian sering tercecer dan sulit diterjemahkan menjadi batas aman belanja harian.",
+          planning:
+            "Merancang alur 4 tab (Kas, Riwayat, Budget, Profil) dengan fitur catat cepat, pos budget per kategori, dan pemisahan saldo tabungan.",
+          architecture:
+            "Aplikasi Flutter & Dart (Material 3) offline-first dengan Hive (`hive_ce`) sebagai penyimpanan lokal, layer domain (`summary.dart`) untuk ringkasan bulanan turunan, serta tipografi Red Hat Display/Mono dan Instrument Sans.",
+          result:
+            "Berjalan di Android maupun Flutter Web tanpa server eksternal, dilengkapi unit test untuk ringkasan bulanan dan penyimpanan transaksi; kode sumber tersedia publik di GitHub.",
+        },
+      },
+      {
+        id: "mepay",
+        kicker: "Aplikasi Web · Next.js & Firebase",
+        status: "Proyek Tim",
+        title: "ME-Pay",
+        description:
+          "Aplikasi web self-service pemesanan & pembayaran kantin (Kantinita & KantiniaOps) dengan antrean real-time, proteksi peran staf/manajer, dan dasbor analitik.",
+        tags: ["Next.js", "TypeScript", "Firebase", "Zustand", "Recharts"],
+        year: "2026",
+        role: "Kontributor Front-End & Firebase Setup (5 commit + PR #5)",
+        repoUrl: "https://github.com/Naufal-A/me-pay",
+        overview:
+          "Proyek tim Rekayasa Perangkat Lunak berbasis Next.js 16 (App Router) dan Firebase (Auth & Cloud Firestore). Kontribusi saya mencakup alur menu dan keranjang pelanggan (`Kantinita`), flow login emulator Firebase, serta panduan setup proyek.",
+        caseStudy: {
+          problem:
+            "Pemesanan manual di kantin sering menimbulkan antrean panjang, rawan salah catat pesanan, dan menyulitkan pemantauan pembayaran maupun laporan penjualan.",
+          planning:
+            "Memecah arsitektur ke route group `(customer)` untuk pembeli dan `(worker)` untuk staf/manajer dengan pemisahan status `orderStatus` dan `paymentStatus` yang jelas.",
+          architecture:
+            "Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 dengan Zustand untuk state keranjang, Firebase Auth & Cloud Firestore (lengkap dengan konfigurasi Emulator Suite lokal), proxy proteksi role (`src/proxy.ts`), serta Recharts untuk statistik.",
+          result:
+            "Menghubungkan alur pemesanan pelanggan, verifikasi kasir real-time, dapur, hingga analitik manajer dalam satu aplikasi web; kode sumber tersedia publik di GitHub.",
+        },
       },
     ] as ProjectEntry[],
+    ceklabel: {
+      imageAlt: "CekLabel: Pemeriksa Komposisi Makanan, Skincare & Obat Ringan",
+    },
     portfolio: {
-      panelKicker: "01 / Studi Konsep",
-      panelTitle: ["Portofolio", "pribadi"],
-      panelFooter: "Duta Setyawan / Desain Web",
+      panelKicker: "01 / Portofolio",
     },
     cashflow: {
-      panelKicker: "Cashflow / Mobile",
-      panelTitle: ["Arus kas", "dalam satu", "tampilan."],
-      panelNote: "Ilustrasi antarmuka",
-      mock: {
-        app: "Cashflow",
-        sample: "Contoh Data",
-        netLabel: "Arus kas bersih",
-        netValue: "Rp1.250.000",
-        incomeLabel: "Pemasukan",
-        incomeValue: "Rp2.000.000",
-        expenseLabel: "Pengeluaran",
-        expenseValue: "Rp750.000",
-        recent: "Transaksi terbaru",
-        recentItem: "Belanja harian",
-        recentValue: "−Rp85.000",
-      },
+      imageAlt:
+        "Cash Flow: Tangkapan layar aplikasi dalam frame perangkat",
+    },
+    mepay: {
+      imageAlt:
+        "ME-Pay: Ilustrasi antarmuka pemesanan Kantinita memakai data contoh repo",
     },
   },
   contact: {
-    label: "04 / Kontak",
+    label: "04",
     titleLines: ["Mari", "berdiskusi"],
     tagline: "Terbuka untuk peluang freelance dan magang.",
     emailLabel: "Email Langsung",
     copyEmail: "Salin email",
     emailCopied: "Email tersalin",
-    copyright: "© 2026 Duta Setyawan — Ilmu Komputer UNJ.",
+    copyright: "© 2026 Duta Setyawan · Ilmu Komputer UNJ.",
     form: {
       requiredHint: "Bidang bertanda * wajib diisi.",
       mailtoHint: "Mengirim akan membuka aplikasi email bawaan perangkatmu.",
@@ -231,7 +284,6 @@ const id = {
       submit: "Kirim Pesan",
       sent: "Email client terbuka. Kalau tidak terbuka, kirim langsung ke dutasetyawan1203@gmail.com.",
       subjectPrefix: "Pertanyaan proyek dari",
-      visitor: "pengunjung portofolio",
       errors: {
         name: "Masukkan namamu.",
         emailRequired: "Masukkan alamat email.",
@@ -259,17 +311,17 @@ const en: typeof id = {
   },
   hero: {
     tagline:
-      "Computer Science student at FMIPA UNJ. Focused on UI/UX design and front-end development, with room to handle other software tasks as needed.",
+      "Computer Science student at FMIPA UNJ. I design interfaces in Figma and build web apps (React, Next.js) and mobile apps (Flutter).",
     actions: {
       projects: "View projects",
-      skills: "Skills",
       contact: "Contact",
+      cv: "Download CV",
     },
     portraitAlt: "Portrait of Duta Setyawan",
     caption: "Open for work",
   },
   education: {
-    label: "01 / Education",
+    label: "01",
     title: "EDUCATION",
     institusi: "Institution",
     fields: [
@@ -285,18 +337,17 @@ const en: typeof id = {
     ],
     stats: [
       { value: "2+", label: "Years of Experience" },
-      { value: "13+", label: "Completed Projects" },
-      { value: "6+", label: "Certificates" },
+      { value: "4", label: "Selected Projects" },
     ],
   },
   skills: {
-    label: "02 / Skills & Tools",
+    label: "02",
     title: "Skills & Tools",
     items: [
       {
         title: "Front End Developer",
         description:
-          "Building responsive, accessible web interfaces with clean structure and modern layouts—focused on turning designs into fast, maintainable code.",
+          "Building responsive, accessible web interfaces with clean structure and modern layouts, focused on turning designs into fast, maintainable code.",
       },
       {
         title: "UI/UX Design",
@@ -339,18 +390,15 @@ const en: typeof id = {
     ],
   },
   projects: {
-    label: "03 / Projects",
+    label: "03",
     title: "Projects",
     moreCta: "View all projects",
     viewDetail: "View details",
     backToHome: "Back to home",
-    backToProjects: "All projects",
     pageTitle: "All Projects",
     pageSubtitle:
       "A collection of selected works and explorations. More projects will be added as case studies are documented.",
-    statusSummary: "2 selected works · More coming soon",
-    wipNote:
-      "Additional coursework and exploratory projects are currently being documented as case studies.",
+    statusSummary: "4 selected works · More coming soon",
     comingSoonTitle: "Next project",
     comingSoonDesc:
       "Reserved for web, mobile, and UI/UX case studies currently being documented.",
@@ -358,90 +406,134 @@ const en: typeof id = {
     repoLabel: "Source code",
     detail: {
       overviewTitle: "Overview",
-      highlightsTitle: "What was built",
-      yearLabel: "Year",
-      roleLabel: "Role",
-      statusLabel: "Status",
-      linksPending:
-        "Demo and repository links will be added once documentation is ready.",
-      nextProject: "Next project",
-    },
-    statusLabels: {
-      concept: "Design Concept",
-      prototype: "Mobile App",
-      inProgress: "In Development",
+      techTitle: "Technologies",
+      closeLabel: "Close project details",
+      sections: {
+        problem: "Problem",
+        planning: "Planning",
+        architecture: "Architecture",
+        result: "Result",
+      },
     },
     items: [
       {
+        id: "ceklabel",
+        kicker: "Mobile App · Flutter & AI",
+        status: "Team Project",
+        title: "CekLabel",
+        description:
+          "A Flutter mobile app that scans and analyzes food, skincare, and OTC medicine labels using a Hybrid AI Pipeline (ML Kit OCR + Groq/Gemini AI).",
+        tags: ["Flutter", "Dart", "Riverpod", "Gemini API", "ML Kit OCR"],
+        year: "2026",
+        role: "UI/UX & Flutter Front-End (23 of 31 commits)",
+        repoUrl: "https://github.com/Naufal-A/ceklabel",
+        overview:
+          "A team project built on a layered Flutter, Dart, and Riverpod architecture without a separate backend. My contributions cover most of the app UI, navigation flow, dark mode, Ask AI and Compare screens, README documentation, and Windows runner support.",
+        caseStudy: {
+          problem:
+            "Ingredient labels are often tiny and technical, while risky ingredients differ per person (allergens, acid reflux triggers, skin type, or active drug ingredients).",
+          planning:
+            "Split the flow into 3 focused modes (Food & Drinks, Skincare, OTC Medicine), per-domain restriction profiles, and a unified verdict schema (SAFE, CAUTION, AVOID).",
+          architecture:
+            "Layered Flutter + Riverpod app with no separate backend: offline Google ML Kit OCR and local blacklist pre-filter feed an AI router (Groq/Gemini Text AI with Vision AI fallback) plus hash-based SharedPreferences caching.",
+          result:
+            "Repeated scans resolve instantly with zero API tokens, saving Safe/Avoid bookmarks and up to 100 history items alongside foundational unit and widget tests.",
+        },
+      },
+      {
         id: "portfolio",
-        kicker: "Web Design Concept",
-        status: "Design Concept",
+        kicker: "Web App · Next.js",
+        status: "Web App",
         title: "Personal portfolio",
         description:
-          "A one-page site design to introduce educational background, skills, and work in one easy-to-scan flow.",
-        tags: ["Figma", "UI/UX", "Web design"],
+          "A bilingual (ID/EN) one-page portfolio built with Next.js 16, TypeScript, and Tailwind CSS v4 to present academic background, skills, and selected projects.",
+        tags: ["Next.js", "TypeScript", "Tailwind CSS", "UI/UX"],
         year: "2026",
-        role: "UI/UX & Front-End",
+        role: "Design & Front-End",
         overview:
-          "Designed so recruiters and clients can quickly understand my academic background, core skills, and selected work in one clear flow, with bilingual Indonesian and English support.",
-        highlights: [
-          "Structured a scannable one-page information hierarchy with direct section navigation.",
-          "Paired Bodoni Moda, Raleway, and IBM Plex Mono on a warm editorial dark palette.",
-          "Built in accessibility fundamentals: visible keyboard focus, skip link, inline form validation, and reduced-motion support.",
-        ],
+          "Built so recruiters and clients can quickly scan my academic background, core skills, and selected work in one clear flow with Indonesian and English language switching.",
+        caseStudy: {
+          problem:
+            "Recruiters and clients need to scan academic background, core skills, and project proof quickly without digging through complex menus.",
+          planning:
+            "Designed a bilingual (ID/EN) one-page flow from Hero to Contact, paired with quick case-study popups and an expandable `/projects` archive.",
+          architecture:
+            "Next.js 16 (App Router with static prerendering & Cache Components), React 19, TypeScript, and Tailwind CSS v4 using unified dark tokens and centralized copy in `lib/i18n-data.ts`.",
+          result:
+            "Responsive from mobile to desktop with clean lint and typecheck, plus skip links, keyboard focus rings, dialog focus trapping, inline validation, and `prefers-reduced-motion` support.",
+        },
       },
       {
         id: "cashflow",
-        kicker: "Mobile App",
-        status: "Mobile App",
-        title: "Cashflow",
+        kicker: "Mobile App · Flutter",
+        status: "Solo Project",
+        title: "Cash Flow",
         description:
-          "A personal cash flow tracker built with Flutter and Dart to help see income and expenses in one place.",
-        tags: ["Flutter", "Dart"],
-        year: "2025",
-        role: "Mobile Developer",
+          "An offline-first Flutter app to track cash flow, transaction history, category budgets, and savings with automatic daily spending allowance.",
+        tags: ["Flutter", "Dart", "Hive", "Material 3"],
+        year: "2026",
+        role: "Solo Developer",
         repoUrl: "https://github.com/DutaSetyawan/cashflow",
         overview:
-          "A lightweight personal finance tracker built to check net cash flow, total income, total expenses, and recent transactions at a glance.",
-        highlights: [
-          "Designed a summary dashboard showing net balance, income, and expenses on a single screen.",
-          "Built a compact recent-transactions list tuned for fast mobile scanning.",
-          "Implemented with Flutter and Dart for cross-platform Android and iOS reach.",
-        ],
+          "Built with Flutter, Dart, and local Hive storage with no separate backend. Monthly summaries (active cash balance, savings, and safe daily allowance) are derived straight from transactions so numbers never go stale.",
+        caseStudy: {
+          problem:
+            "Daily income and expenses are easy to scatter and rarely translate directly into a realistic daily spending limit.",
+          planning:
+            "Structured a 4-tab flow (Cash, History, Budget, Profile) featuring quick entry, category budget caps, and a dedicated savings ledger.",
+          architecture:
+            "Offline-first Flutter & Dart (Material 3) app powered by Hive (`hive_ce`), a derived domain summary layer (`summary.dart`), and Red Hat Display/Mono paired with Instrument Sans.",
+          result:
+            "Runs on Android and Flutter Web without an external server, includes unit tests for monthly summaries and local storage, and is published publicly on GitHub.",
+        },
+      },
+      {
+        id: "mepay",
+        kicker: "Web App · Next.js & Firebase",
+        status: "Team Project",
+        title: "ME-Pay",
+        description:
+          "A self-service canteen ordering & payment web app (Kantinita & KantiniaOps) featuring real-time queues, role-protected staff/manager dashboards, and analytics.",
+        tags: ["Next.js", "TypeScript", "Firebase", "Zustand", "Recharts"],
+        year: "2026",
+        role: "Front-End & Firebase Setup Contributor (5 commits + PR #5)",
+        repoUrl: "https://github.com/Naufal-A/me-pay",
+        overview:
+          "A Software Engineering team project built on Next.js 16 (App Router) and Firebase (Auth & Cloud Firestore). My contributions cover the customer menu and cart flow (`Kantinita`), Firebase emulator login flow, and project setup guides.",
+        caseStudy: {
+          problem:
+            "Manual canteen ordering creates long queues, order mix-ups, and makes payment verification and sales reporting difficult to track.",
+          planning:
+            "Split the architecture into `(customer)` and `(worker)` route groups with decoupled `orderStatus` and `paymentStatus` lifecycles.",
+          architecture:
+            "Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 with Zustand cart state, Firebase Auth & Cloud Firestore (plus local Emulator Suite config), role guard proxy (`src/proxy.ts`), and Recharts analytics.",
+          result:
+            "Connects customer self-ordering, real-time cashier confirmation, kitchen processing, and manager analytics in one web app; source code is public on GitHub.",
+        },
       },
     ] as ProjectEntry[],
+    ceklabel: {
+      imageAlt: "CekLabel: Food, Skincare & OTC Medicine Label Checker",
+    },
     portfolio: {
-      panelKicker: "01 / Concept Study",
-      panelTitle: ["Personal", "portfolio"],
-      panelFooter: "Duta Setyawan / Web Design",
+      panelKicker: "01 / Portfolio",
     },
     cashflow: {
-      panelKicker: "Cashflow / Mobile",
-      panelTitle: ["Cash flow", "in one", "view."],
-      panelNote: "Interface illustration",
-      mock: {
-        app: "Cashflow",
-        sample: "Sample Data",
-        netLabel: "Net cash flow",
-        netValue: "Rp1.250.000",
-        incomeLabel: "Income",
-        incomeValue: "Rp2.000.000",
-        expenseLabel: "Expenses",
-        expenseValue: "Rp750.000",
-        recent: "Recent transactions",
-        recentItem: "Daily shopping",
-        recentValue: "−Rp85.000",
-      },
+      imageAlt: "Cash Flow: App screenshot inside a device frame",
+    },
+    mepay: {
+      imageAlt:
+        "ME-Pay: Interface illustration of Kantinita ordering using repository sample data",
     },
   },
   contact: {
-    label: "04 / Contact",
+    label: "04",
     titleLines: ["Get in", "touch"],
     tagline: "Open for freelance and internship opportunities.",
     emailLabel: "Direct Email",
     copyEmail: "Copy email",
     emailCopied: "Email copied",
-    copyright: "© 2026 Duta Setyawan — Computer Science UNJ.",
+    copyright: "© 2026 Duta Setyawan · Computer Science UNJ.",
     form: {
       requiredHint: "Fields marked with * are required.",
       mailtoHint: "Submitting opens your device's default email app.",
@@ -454,7 +546,6 @@ const en: typeof id = {
       submit: "Send Message",
       sent: "Your email client opened. If it did not, send directly to dutasetyawan1203@gmail.com.",
       subjectPrefix: "Project inquiry from",
-      visitor: "portfolio visitor",
       errors: {
         name: "Please enter your name.",
         emailRequired: "Please enter your email address.",

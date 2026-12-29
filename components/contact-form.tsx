@@ -4,9 +4,9 @@ import { useRef, useState, type FormEvent } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 type FormErrors = {
-  name?: string;
-  email?: string;
-  brief?: string;
+  name?: "name";
+  email?: "emailRequired" | "emailInvalid";
+  brief?: "brief";
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -15,7 +15,7 @@ const labelClass =
   "mb-2 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-on-stage-variant md:text-[13px]";
 
 const fieldBaseClass =
-  "w-full rounded-lg border bg-stage px-3.5 text-[15px] font-normal text-on-stage placeholder:font-normal placeholder:text-on-stage-muted transition-colors duration-150 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "w-full rounded-lg border bg-stage px-3.5 text-base font-normal text-on-stage placeholder:font-normal placeholder:text-on-stage-muted transition-colors duration-150 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function ContactForm() {
   const { t } = useLanguage();
@@ -46,13 +46,13 @@ export default function ContactForm() {
     const brief = String(data.get("brief") ?? "").trim();
 
     const nextErrors: FormErrors = {};
-    if (!name) nextErrors.name = f.errors.name;
+    if (!name) nextErrors.name = "name";
     if (!email) {
-      nextErrors.email = f.errors.emailRequired;
+      nextErrors.email = "emailRequired";
     } else if (!EMAIL_PATTERN.test(email)) {
-      nextErrors.email = f.errors.emailInvalid;
+      nextErrors.email = "emailInvalid";
     }
-    if (!brief) nextErrors.brief = f.errors.brief;
+    if (!brief) nextErrors.brief = "brief";
 
     if (Object.keys(nextErrors).length > 0) {
       setSent(false);
@@ -68,9 +68,7 @@ export default function ContactForm() {
     }
 
     setErrors({});
-    const subject = encodeURIComponent(
-      `${f.subjectPrefix} ${name || f.visitor}`,
-    );
+    const subject = encodeURIComponent(`${f.subjectPrefix} ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n${brief}`,
     );
@@ -111,7 +109,7 @@ export default function ContactForm() {
         />
         {errors.name && (
           <p id="name-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
-            {errors.name}
+            {f.errors[errors.name]}
           </p>
         )}
       </div>
@@ -138,7 +136,7 @@ export default function ContactForm() {
         />
         {errors.email && (
           <p id="email-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
-            {errors.email}
+            {f.errors[errors.email]}
           </p>
         )}
       </div>
@@ -164,7 +162,7 @@ export default function ContactForm() {
         />
         {errors.brief && (
           <p id="brief-error" role="alert" className="mt-1.5 text-xs font-medium text-error">
-            {errors.brief}
+            {f.errors[errors.brief]}
           </p>
         )}
       </div>
@@ -173,7 +171,7 @@ export default function ContactForm() {
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-on-accent transition-colors duration-150 hover:bg-accent-hover"
+            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-on-accent transition-colors duration-150 hover:bg-accent-hover"
           >
             {f.submit}
           </button>
